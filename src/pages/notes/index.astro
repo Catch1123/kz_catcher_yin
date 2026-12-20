@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
+const notes = await getCollection('notes', ({ data }) => !data.draft);
+---
+<SiteLayout title="Notes | Kai-Zhi Yin">
+  <section class="page-hero wrap"><div class="kicker">PERSONAL KNOWLEDGE BASE</div><h1 data-en="Notes & Resources" data-zh="学习笔记与资源">Notes & Resources</h1><p data-en="A structured collection of physics notes, mathematical derivations, numerical methods, and technical documentation." data-zh="系统整理物理笔记、数学推导、数值方法与技术文档。">A structured collection of physics notes, mathematical derivations, numerical methods, and technical documentation.</p></section>
+  <section class="section"><div class="wrap">{notes.length ? <div class="note-grid">{notes.map((note) => <a class="note" href={`/notes/${note.id}/`}><small data-en={note.data.category_en} data-zh={note.data.category_zh}>{note.data.category_en}</small><h2 data-en={note.data.title_en} data-zh={note.data.title_zh}>{note.data.title_en}</h2><p data-en={note.data.summary_en} data-zh={note.data.summary_zh}>{note.data.summary_en}</p></a>)}</div> : <div class="empty-state large"><span class="empty-mark">.MD</span><div><h2 data-en="No notes published yet" data-zh="暂时还没有公开笔记">No notes published yet</h2><p data-en="Create a Markdown file in src/content/notes, set draft: false, and it will appear here automatically." data-zh="在 src/content/notes 中新建 Markdown 文件，并将 draft 设为 false，即可自动显示在这里。">Create a Markdown file in src/content/notes, set draft: false, and it will appear here automatically.</p></div></div>}</div></section>
+</SiteLayout>

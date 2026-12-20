@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+const { title = 'Kai-Zhi Yin | Theoretical Physics & Scientific Computing', description = 'Research in quantum many-body physics, topology, and scientific computing.' } = Astro.props;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d18" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="/">KAI-ZHI YIN<span>.</span></a>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a href="/research/" data-en="Research" data-zh="研究方向">Research</a>
+          <a href="/publications/" data-en="Publications" data-zh="学术论文">Publications</a>
+          <a href="/projects/" data-en="Projects" data-zh="科研项目">Projects</a>
+          <a href="/notes/" data-en="Notes" data-zh="学习笔记">Notes</a>
+          <a href="/about/" data-en="About" data-zh="关于我">About</a>
+        </nav>
+        <div class="navright">
+          <button class="lang" id="lang-toggle" type="button" aria-label="Switch language">EN / 中文</button>
+          <button class="menu" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        </div>
+      </div>
+      <nav class="mobile-panel" id="mobile-panel" aria-label="Mobile navigation">
+        <a href="/research/" data-en="Research" data-zh="研究方向">Research</a>
+        <a href="/publications/" data-en="Publications" data-zh="学术论文">Publications</a>
+        <a href="/projects/" data-en="Projects" data-zh="科研项目">Projects</a>
+        <a href="/notes/" data-en="Notes" data-zh="学习笔记">Notes</a>
+        <a href="/about/" data-en="About" data-zh="关于我">About</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div><strong>KAI-ZHI YIN.</strong> · <span data-en="Theoretical Physics & Scientific Computing" data-zh="理论物理与科学计算">Theoretical Physics & Scientific Computing</span></div>
+        <span>© {year} Kai-Zhi Yin. Built with Astro.</span>
+      </div>
+    </footer>
+    <script>
+      const langButton = document.querySelector<HTMLButtonElement>('#lang-toggle');
+      let language = 'en';
+      langButton?.addEventListener('click', () => {
+        language = language === 'en' ? 'zh' : 'en';
+        document.documentElement.lang = language;
+        document.querySelectorAll<HTMLElement>('[data-en][data-zh]').forEach((element) => {
+          element.textContent = element.getAttribute(`data-${language}`) || '';
+        });
+        langButton.textContent = language === 'en' ? 'EN / 中文' : '中文 / EN';
+      });
+      const menuButton = document.querySelector<HTMLButtonElement>('#menu-toggle');
+      const mobilePanel = document.querySelector<HTMLElement>('#mobile-panel');
+      menuButton?.addEventListener('click', () => {
+        const open = mobilePanel?.classList.toggle('open') ?? false;
+        menuButton.setAttribute('aria-expanded', String(open));
+      });
+      mobilePanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+        mobilePanel.classList.remove('open');
+        menuButton?.setAttribute('aria-expanded', 'false');
+      }));
+    </script>
+  </body>
+</html>

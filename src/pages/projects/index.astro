@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
+const projects = await getCollection('projects', ({ data }) => !data.draft);
+---
+<SiteLayout title="Projects | Kai-Zhi Yin">
+  <section class="page-hero wrap"><div class="kicker">RESEARCH & DEVELOPMENT</div><h1 data-en="Projects" data-zh="科研与软件项目">Projects</h1><p data-en="Research programs and software concepts developed around quantum many-body physics and computational science." data-zh="围绕量子多体物理与计算科学开展的研究工作和软件项目。">Research programs and software concepts developed around quantum many-body physics and computational science.</p></section>
+  <section class="section"><div class="wrap project-cards">{projects.map((p) => <article class="project-card"><div class="project-category">{p.data.category}</div><h2 data-en={p.data.title_en} data-zh={p.data.title_zh}>{p.data.title_en}</h2><p data-en={p.data.summary_en} data-zh={p.data.summary_zh}>{p.data.summary_en}</p><span class="status" data-en={p.data.status_en} data-zh={p.data.status_zh}>{p.data.status_en}</span><div class="markdown-body"><p data-en="Project overview and development notes will be expanded here." data-zh="后续将在此补充项目概述与开发记录。">Project overview and development notes will be expanded here.</p></div></article>)}</div></section>
+</SiteLayout>

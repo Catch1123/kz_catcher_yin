@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+<SiteLayout title={`${note.data.title_en} | Kai-Zhi Yin`}>
+  <article class="wrap article-page">
+    <a class="back-link" href="/notes/" data-en="← All notes" data-zh="← 返回全部笔记">← All notes</a>
+    <div class="kicker" data-en={note.data.category_en} data-zh={note.data.category_zh}>{note.data.category_en}</div>
+    <h1 data-en={note.data.title_en} data-zh={note.data.title_zh}>{note.data.title_en}</h1>
+    <p class="article-summary" data-en={note.data.summary_en} data-zh={note.data.summary_zh}>{note.data.summary_en}</p>
+    <div class="markdown-body"><Content /></div>
+  </article>
+</SiteLayout>

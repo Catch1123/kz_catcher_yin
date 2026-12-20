@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(430 280 -400 615 620 300)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB" stop-opacity=".35"/><stop offset="1" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="150" x2="1080" y1="80" y2="550" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA" stop-opacity=".08"/><stop offset=".5" stop-color="#60A5FA" stop-opacity=".8"/><stop offset="1" stop-color="#A78BFA" stop-opacity=".18"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1200" height="640" rx="28" fill="#0B1220"/>
+  <rect width="1200" height="640" rx="28" fill="url(#glow)"/>
+  <g stroke="#334155" stroke-opacity=".28" stroke-width="1">
+    <path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200"/>
+    <path d="M100 0V640M200 0V640M300 0V640M400 0V640M500 0V640M600 0V640M700 0V640M800 0V640M900 0V640M1000 0V640M1100 0V640"/>
+  </g>
+  <ellipse cx="610" cy="320" rx="360" ry="135" transform="rotate(-24 610 320)" stroke="url(#line)" stroke-width="2"/>
+  <ellipse cx="610" cy="320" rx="360" ry="135" transform="rotate(35 610 320)" stroke="url(#line)" stroke-width="2"/>
+  <ellipse cx="610" cy="320" rx="360" ry="135" transform="rotate(90 610 320)" stroke="url(#line)" stroke-width="2"/>
+  <g fill="#60A5FA" filter="url(#blur)" opacity=".7"><circle cx="610" cy="320" r="42"/><circle cx="350" cy="180" r="20"/><circle cx="850" cy="450" r="24"/></g>
+  <g fill="#BFDBFE" stroke="#60A5FA" stroke-width="2"><circle cx="610" cy="320" r="12"/><circle cx="350" cy="180" r="7"/><circle cx="850" cy="450" r="8"/><circle cx="880" cy="170" r="6"/><circle cx="410" cy="470" r="6"/><circle cx="730" cy="115" r="5"/><circle cx="500" cy="520" r="5"/></g>
+  <g stroke="#93C5FD" stroke-opacity=".55" stroke-width="1.5"><path d="m350 180 260 140 270 130M610 320l270-150M610 320 410 470M610 320 730 115M410 470l440-20M350 180l380-65"/></g>
+  <text x="60" y="590" fill="#64748B" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">QUANTUM MATTER  /  TOPOLOGY  /  COMPUTATION</text>
+</svg>
