@@ -2,6 +2,7 @@
 import '../styles/global.css';
 const { title = 'Kai-Zhi Yin | Theoretical Physics & Scientific Computing', description = 'Research in quantum many-body physics, topology, and scientific computing.' } = Astro.props;
 const year = new Date().getFullYear();
+const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
 <html lang="en">
@@ -15,13 +16,13 @@ const year = new Date().getFullYear();
   <body>
     <header class="topbar">
       <div class="wrap nav">
-        <a class="brand" href="/">KAI-ZHI YIN<span>.</span></a>
+        <a class="brand" href={base}>KAI-ZHI YIN<span>.</span></a>
         <nav class="navlinks" aria-label="Main navigation">
-          <a href="/research/" data-en="Research" data-zh="研究方向">Research</a>
-          <a href="/publications/" data-en="Publications" data-zh="学术论文">Publications</a>
-          <a href="/projects/" data-en="Projects" data-zh="科研项目">Projects</a>
-          <a href="/notes/" data-en="Notes" data-zh="学习笔记">Notes</a>
-          <a href="/about/" data-en="About" data-zh="关于我">About</a>
+          <a href={`${base}research/`} data-en="Research" data-zh="研究方向">Research</a>
+          <a href={`${base}publications/`} data-en="Publications" data-zh="学术论文">Publications</a>
+          <a href={`${base}projects/`} data-en="Projects" data-zh="科研项目">Projects</a>
+          <a href={`${base}notes/`} data-en="Notes" data-zh="学习笔记">Notes</a>
+          <a href={`${base}about/`} data-en="About" data-zh="关于我">About</a>
         </nav>
         <div class="navright">
           <button class="lang" id="lang-toggle" type="button" aria-label="Switch language">EN / 中文</button>
@@ -29,11 +30,11 @@ const year = new Date().getFullYear();
         </div>
       </div>
       <nav class="mobile-panel" id="mobile-panel" aria-label="Mobile navigation">
-        <a href="/research/" data-en="Research" data-zh="研究方向">Research</a>
-        <a href="/publications/" data-en="Publications" data-zh="学术论文">Publications</a>
-        <a href="/projects/" data-en="Projects" data-zh="科研项目">Projects</a>
-        <a href="/notes/" data-en="Notes" data-zh="学习笔记">Notes</a>
-        <a href="/about/" data-en="About" data-zh="关于我">About</a>
+        <a href={`${base}research/`} data-en="Research" data-zh="研究方向">Research</a>
+        <a href={`${base}publications/`} data-en="Publications" data-zh="学术论文">Publications</a>
+        <a href={`${base}projects/`} data-en="Projects" data-zh="科研项目">Projects</a>
+        <a href={`${base}notes/`} data-en="Notes" data-zh="学习笔记">Notes</a>
+        <a href={`${base}about/`} data-en="About" data-zh="关于我">About</a>
       </nav>
     </header>
     <main><slot /></main>
