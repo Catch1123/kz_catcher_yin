@@ -7,7 +7,7 @@ export async function getStaticPaths() {
 }
 const { note } = Astro.props;
 const { Content } = await render(note);
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <SiteLayout title={`${note.data.title_en} | Kai-Zhi Yin`}>
   <article class="wrap article-page">

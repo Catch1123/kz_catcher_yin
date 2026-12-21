@@ -2,7 +2,7 @@
 import '../styles/global.css';
 const { title = 'Kai-Zhi Yin | Theoretical Physics & Scientific Computing', description = 'Research in quantum many-body physics, topology, and scientific computing.' } = Astro.props;
 const year = new Date().getFullYear();
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
 <html lang="en">
