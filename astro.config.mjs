@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://example.com', // Replace with your domain before deployment.
-  output: 'static'
+  site: 'https://catch1123.github.io',
+  base: '/kz_catcher_yin',
 });
