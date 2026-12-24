@@ -1,0 +1,25 @@
+<script>
+  async function renderMermaid() {
+    const blocks = document.querySelectorAll('pre > code.language-mermaid');
+    if (!blocks.length) return;
+
+    const { default: mermaid } = await import('mermaid');
+
+    blocks.forEach((code) => {
+      const container = document.createElement('div');
+      container.className = 'mermaid';
+      container.textContent = code.textContent ?? '';
+      code.parentElement?.replaceWith(container);
+    });
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default',
+      securityLevel: 'strict',
+    });
+
+    await mermaid.run({ querySelector: '.mermaid' });
+  }
+
+  renderMermaid();
+</script>

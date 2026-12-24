@@ -1,9 +1,148 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getCollection } from 'astro:content';
+
 const notes = await getCollection('notes', ({ data }) => !data.draft);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const folders = [...new Set(
+  notes.map((note) => {
+    const parts = note.id.split('/');
+    return parts.length > 1 ? parts[0] : 'General';
+  })
+)];
+
+const groups = folders.map((folder) => ({
+  name: folder,
+  notes: notes.filter((note) => {
+    const parts = note.id.split('/');
+    return (parts.length > 1 ? parts[0] : 'General') === folder;
+  })
+}));
 ---
+
 <SiteLayout title="Notes | Kai-Zhi Yin">
-  <section class="page-hero wrap"><div class="kicker">PERSONAL KNOWLEDGE BASE</div><h1 data-en="Notes & Resources" data-zh="学习笔记与资源">Notes & Resources</h1><p data-en="A structured collection of physics notes, mathematical derivations, numerical methods, and technical documentation." data-zh="系统整理物理笔记、数学推导、数值方法与技术文档。">A structured collection of physics notes, mathematical derivations, numerical methods, and technical documentation.</p></section>
-  <section class="section"><div class="wrap">{notes.length ? <div class="note-grid">{notes.map((note) => <a class="note" href={`/notes/${note.id}/`}><small data-en={note.data.category_en} data-zh={note.data.category_zh}>{note.data.category_en}</small><h2 data-en={note.data.title_en} data-zh={note.data.title_zh}>{note.data.title_en}</h2><p data-en={note.data.summary_en} data-zh={note.data.summary_zh}>{note.data.summary_en}</p></a>)}</div> : <div class="empty-state large"><span class="empty-mark">.MD</span><div><h2 data-en="No notes published yet" data-zh="暂时还没有公开笔记">No notes published yet</h2><p data-en="Create a Markdown file in src/content/notes, set draft: false, and it will appear here automatically." data-zh="在 src/content/notes 中新建 Markdown 文件，并将 draft 设为 false，即可自动显示在这里。">Create a Markdown file in src/content/notes, set draft: false, and it will appear here automatically.</p></div></div>}</div></section>
+  <section class="page-hero wrap">
+    <div class="kicker">PERSONAL KNOWLEDGE BASE</div>
+    <h1 data-en="Notes & Resources" data-zh="学习笔记与资源">Notes & Resources</h1>
+    <p
+      data-en="A structured collection of physics notes, mathematical derivations, numerical methods, and technical documentation."
+      data-zh="系统整理物理笔记、数学推导、数值方法与技术文档。"
+    >
+      A structured collection of physics notes, mathematical derivations, numerical methods, and technical documentation.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {groups.length ? (
+        <div class="note-groups">
+          {groups.map((group) => (
+            <details class="note-group" open>
+              <summary class="note-group-title">
+                <span>{group.name}</span>
+                <span class="folder-count">{group.notes.length} notes</span>
+              </summary>
+
+              <div class="note-grid">
+                {group.notes.map((note) => (
+                  <a class="note" href={`${base}notes/${note.id}/`}>
+                    <small
+                      data-en={note.data.category_en}
+                      data-zh={note.data.category_zh}
+                    >
+                      {note.data.category_en}
+                    </small>
+                    <h2
+                      data-en={note.data.title_en}
+                      data-zh={note.data.title_zh}
+                    >
+                      {note.data.title_en}
+                    </h2>
+                    <p
+                      data-en={note.data.summary_en}
+                      data-zh={note.data.summary_zh}
+                    >
+                      {note.data.summary_en}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state large">
+          <span class="empty-mark">.MD</span>
+          <div>
+            <h2 data-en="No notes published yet" data-zh="暂时还没有公开笔记">
+              No notes published yet
+            </h2>
+            <p
+              data-en="Create a Markdown file in src/content/notes, set draft: false, and it will appear here automatically."
+              data-zh="在 src/content/notes 中新建 Markdown 文件，并将 draft 设为 false，即可自动显示在这里。"
+            >
+              Create a Markdown file in src/content/notes, set draft: false, and it will appear here automatically.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
 </SiteLayout>
+
+<style>
+  .note-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .note-group {
+    border-bottom: 1px solid var(--border, #e5e5e5);
+    padding-bottom: 1.5rem;
+  }
+
+  .note-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+
+  .note-group-title::-webkit-details-marker {
+    display: none;
+  }
+
+  .note-group-title::before {
+    content: '+';
+    display: inline-block;
+    width: 1rem;
+    color: var(--muted, #888);
+    font-family: monospace;
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+
+  .note-group[open] > .note-group-title::before {
+    content: '−';
+  }
+
+  .folder-count {
+    margin-left: auto;
+    color: var(--muted, #888);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .note-group .note-grid {
+    margin-top: 1rem;
+  }
+</style>
